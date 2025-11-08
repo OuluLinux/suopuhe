@@ -43,4 +43,6 @@ src_install() {
 	insinto /usr/bin
 	doexe sano
 	doexe sano-tiedostoon
+	insinto /usr/share/doc/festvox-suopuhe-common
+	doins festival.scm
 }

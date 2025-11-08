@@ -23,10 +23,9 @@ archives, unpacks them, and installs both the common Finnish model and the
 
 ## Configuration
 
-- Fetch the festival site configuration so `/etc/festival.scm` loads `hy_fi_mv_diphone`:
+- After emerging, copy the bundled Festival config so `/etc/festival.scm` loads `hy_fi_mv_diphone`:
   ```sh
-  wget https://raw.githubusercontent.com/lahtis/SuoPuhe/main/festival.scm
-  sudo cp festival.scm /etc/festival.scm
+  sudo cp /usr/share/doc/festvox-suopuhe-common/festival.scm /etc/festival.scm
   ```
 - Optional helper script for converting UTF-8 to ISO-8859-1 and speaking text is now installed directly as `/usr/bin/sano` via the ebuild. Run:
 
