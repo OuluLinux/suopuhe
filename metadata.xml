@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<metadata>
+  <repo-name>SuoPuhe Festival voice data</repo-name>
+  <description>Debian/Ubuntu SuoPuhe Festival voices packaged for reuse in Gentoo overlays.</description>
+  <maintainers>
+    <maintainer email="suopuhe@gentoo.org">SuoPuhe overlay</maintainer>
+  </maintainers>
+</metadata>

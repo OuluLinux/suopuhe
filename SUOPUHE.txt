@@ -1,0 +1,70 @@
+• Here’s the gist from the SuoPuhe wiki, tailored for Gentoo. We’ll use Festival + SuoPuhe (since that’s the only usable Finnish voice),
+  then you can render WAVs from the proofread texts.
+
+  Install Festival
+
+  - Try Gentoo package: emerge -av app-accessibility/festival
+  - If not found in your tree:
+      - Enable an overlay and re‑search, or build from source (Festival + Speech Tools).
+      - Minimal alternative: install only the voice data (from .deb) and use an existing Festival build (if you already have one).
+
+  Install SuoPuhe voice data
+
+  - Download SuoPuhe voice packages (safe: pure data under /usr/share/festival):
+      - festvox-suopuhe-common
+      - festvox-suopuhe-mv (male voice; “hy_fi_mv_diphone”)
+      - Optionally: festvox-suopuhe-lj (another Finnish voice)
+  - Easiest way: fetch Ubuntu/Debian .deb files and extract on Gentoo:
+      - Example (adjust to a specific release you prefer, e.g. noble/jammy):
+          - wget https://mirrors.edge.kernel.org/ubuntu/pool/universe/f/festvox-suopuhe/festvox-suopuhe-common_..._all.deb
+          - wget https://mirrors.edge.kernel.org/ubuntu/pool/universe/f/festvox-suopuhe/festvox-suopuhe-mv_..._all.deb
+      - Extract and install data:
+          - ar x festvox-suopuhe-common_*.deb && tar -C / -xvf data.tar.*
+          - ar x festvox-suopuhe-mv_*.deb && tar -C / -xvf data.tar.*
+  - Resulting files should land under:
+      - /usr/share/festival/voices/finnish/suopuhe.common/
+      - e.g. /usr/share/festival/voices/finnish/suopuhe.common/hy_fi_mv_diphone.scm
+
+  Configure Festival (from wiki)
+
+  - Fetch site config:
+      - wget https://raw.githubusercontent.com/lahtis/SuoPuhe/main/festival.scm
+      - sudo cp festival.scm /etc/festival.scm
+  - Optional helper script (UTF‑8 → ISO‑8859‑1 fix + speak):
+      - wget https://raw.githubusercontent.com/lahtis/SuoPuhe/main/sano.bash
+      - chmod a+x sano.bash
+      - sudo cp sano.bash /usr/local/bin/
+  - Notes:
+      - SuoPuhe expects latin1; pipe via iconv when speaking files or long text.
+
+  Quick tests
+
+  - Speak a phrase:
+      - sano.bash Hyvää päivää. Minä olen puhuva pää.
+  - If using Festival directly with text content in UTF‑8:
+      - echo 'Hyvää päivää' | iconv -f UTF-8 -t ISO-8859-1 | festival --tts
+  - Ensure the voice is selected by the config:
+      - /etc/festival.scm loads hy_fi_mv_diphone and sets it as default.
+
+  Render WAVs (for your video editor)
+
+  - Using text2wave (from Festival/speech‑tools):
+      - iconv -f UTF-8 -t ISO-8859-1 exports/transcript-intro.proofread.fi.txt | text2wave -eval '(voice_hy_fi_mv_diphone)' -o exports/
+        intro.wav
+      - iconv -f UTF-8 -t ISO-8859-1 exports/transcript-lesson.proofread.fi.txt | text2wave -eval '(voice_hy_fi_mv_diphone)' -o exports/
+        lesson.wav
+  - If text2wave isn’t present, use Festival batch:
+      - iconv -f UTF-8 -t ISO-8859-1 exports/transcript-intro.proofread.fi.txt | festival --tts (playback)
+      - Or generate via Scheme: festival -b '(voice_hy_fi_mv_diphone)' '(Parameter.set \'Wavefiletype \'wav)' '(utt.save.wave (SayText \"...
+        \") \"exports/intro.wav\")'
+
+  Optional packages
+
+  - app-accessibility/speech-dispatcher (desktop integration; not needed for file output)
+  - media-video/ffmpeg (resample to 48 kHz mono if needed): ffmpeg -y -i exports/intro.wav -ar 48000 -ac 1 exports/intro-48k.wav
+
+  Want me to:
+
+  - Grab the specific .deb URLs for noble/jammy, and give you exact wget/ar/tar commands?
+  - Then render exports/intro.wav and exports/lesson.wav from the proofread texts with proper sample rate for your editor?
+
